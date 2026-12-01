@@ -46,27 +46,27 @@ void main() {
     print("Aznap "+ kodok.length.toString() + " tanuló kölcsönzött a könyvtárban.");
     print(db > kodok.length ? "Többen voltak, mint a menzán." : "Nem voltak többen, mint a menzán.");
 
-    Set<String> kilepett = {};
-    Set<String> diakok = {};
+    // 6. feladat meg mindig nem mukodik mert semmit nem ir ki
+    Map<String, int> egyesek = {};
+    List<String> kettesek = [];
 
     for (int i = 0; i < datas.length; i++) {
-        int ido = int.parse(datas[i]["ido"].split(":")[0]) * 60 +
-        int.parse(datas[i]["ido"].split(":")[1]);
-
         String kod = datas[i]["kod"];
 
-        if (ido >= 645 && ido <= 660 && datas[i]["szam"] == 2) {
-            kilepett.add(kod);
+        if (datas[i]["szam"] == 1) {
+            egyesek[kod] = (egyesek[kod] ?? 0) + 1;
         }
 
-        if (ido => 650 && ido <= 660 &&
-            datas[i]["szam"] == 1 &&
-            !kilepett.contains(kod)) {
-            diakok.add(kod);
+        if (datas[i]["szam"] == 2) {
+            kettesek.add(kod);
         }
     }
 
+    List<String> duplikalt = egyesek.keys.where((kod) =>
+        egyesek[kod]! >= 2 && !kettesek.contains(kod)
+    ).toList();
+
     print("6. feladat");
     print("Az érintett tanulók:");
-    print(diakok.join(" "));
+    print(duplikalt.join(" "));
 }
